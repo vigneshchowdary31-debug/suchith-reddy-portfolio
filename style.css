@@ -167,8 +167,7 @@ h3 { font: 700 1.1875rem/1.3 var(--f-hud); color: #fff; }
 .hexline { fill: none; stroke: var(--cyan); stroke-width: 4; filter: drop-shadow(0 0 7px var(--cyan)); }
 .hexline.outer { stroke: var(--magenta); stroke-width: 1.5; stroke-dasharray: 40 12; }
 .avatar:hover .outer { animation: dash 1s linear infinite; } @keyframes dash { to { stroke-dashoffset: -104 } }
-.sil { fill: #0b1226; stroke: var(--cyan); stroke-width: 2; } .sil-hair { fill: #050811; }
-.headset { fill: none; stroke: var(--magenta); stroke-width: 8; } .headset.thin { stroke-width: 4; } .cup { fill: var(--magenta); }
+.avatar .tint { opacity: .35; }   /* light neon wash so the photo sits in the theme */
 .avatar.power svg { animation: power .7s steps(7); }
 @keyframes power { 0% { transform: none; filter: none } 25% { transform: scale(.92); filter: brightness(3) } 50% { transform: scale(1.14); filter: brightness(2) hue-rotate(90deg) } 100% { transform: none; filter: none } }
 .spark { position: fixed; z-index: 70; width: 9px; height: 9px; pointer-events: none; }
