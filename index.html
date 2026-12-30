@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="en" data-light="white">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gattu Suchith Reddy | Game Designer &amp; AI Developer</title>
+<meta name="description" content="Portfolio of Gattu Suchith Reddy: game designer, puzzle architect and AI developer from Hyderabad. Play Comic Escape, a browser-based 3D escape room.">
+<meta property="og:title" content="Gattu Suchith Reddy | Game Designer &amp; AI Developer">
+<meta property="og:description" content="Game designer and puzzle architect behind Comic Escape, a 3D escape room that runs in your browser.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#0a0e1a">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎮</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bangers&family=Orbitron:wght@500;700;900&family=Press+Start+2P&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<script>document.documentElement.classList.add('js')</script>
+</head>
+<body>
+<a class="skip" href="#about">Skip to content</a>
+
+<!-- Ambient layers (decorative) -->
+<canvas id="particles" aria-hidden="true"></canvas>
+<div class="uv-layer" aria-hidden="true"></div>
+<svg class="laser-layer" aria-hidden="true"><polyline id="laser-glow"/><polyline id="laser"/><g id="laser-hits"></g></svg>
+<div class="scanlines" aria-hidden="true"></div>
+
+<header class="hud">
+  <div class="xp" aria-hidden="true"><div class="xp-fill" id="xp"></div></div>
+  <div class="hud-row">
+    <a class="lvl" id="lvl" href="#home" aria-label="Level 1. Back to start"><span aria-hidden="true">LVL <b id="lvl-n">1</b></span></a>
+    <nav id="nav" aria-label="Main">
+      <a href="#home" data-t="HOME">HOME</a>
+      <a href="#about" data-t="ABOUT">ABOUT</a>
+      <a href="#skills" data-t="SKILLS">SKILLS</a>
+      <a href="#projects" data-t="PROJECTS">PROJECTS</a>
+      <a href="#achievements" data-t="ACHIEVEMENTS">ACHIEVEMENTS</a>
+      <a href="#contact" data-t="CONTACT">CONTACT</a>
+    </nav>
+    <button class="torch" id="torch" type="button" aria-label="Flashlight: normal mode. Press to switch to UV">
+      <svg viewBox="0 0 28 16" aria-hidden="true"><path class="torch-beam" d="M17 4 28 0v16L17 12z"/><path class="torch-body" d="M0 5h10l4-3h3v12h-3l-4-3H0z"/></svg>
+      <span id="torch-t">NORMAL</span>
+    </button>
+    <button class="menu-btn" id="menu" type="button" aria-expanded="false" aria-controls="nav">MENU</button>
+  </div>
+</header>
+
+<main>
+<!-- ============ 1 HOME ============ -->
+<section id="home" class="hero" data-name="HOME">
+  <div class="hero-sky" aria-hidden="true"></div>
+  <svg class="temple far" data-depth=".28" viewBox="0 0 1600 500" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+    <path d="M0 500V330h90v-40h60v-50h40v-40h30v-30h20v30h30v40h40v50h60v40h170v30h120v-50h50v-40h40v-60h30v-50h26v50h30v60h40v40h50v50h180v-30h90v-60h50v-50h40v-60h36v-50h28v50h36v60h40v50h50v60h84v90z"/>
+  </svg>
+  <svg class="temple mid" data-depth=".14" viewBox="0 0 1600 500" preserveAspectRatio="xMaxYMax slice" aria-hidden="true">
+    <defs>
+      <linearGradient id="door" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="var(--cyan)" stop-opacity=".95"/><stop offset="1" stop-color="var(--cyan)" stop-opacity=".25"/></linearGradient>
+      <linearGradient id="spill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="var(--cyan)" stop-opacity=".35"/><stop offset="1" stop-color="var(--cyan)" stop-opacity="0"/></linearGradient>
+    </defs>
+    <path class="mass" d="M780 500v-40h50v-40h50v-40h50v-40h40v-120h-24v-22h60v-30h50v-36h50v-40h50v-32h48v32h50v40h50v36h50v30h60v22h-24v120h40v40h50v40h50v40h70v40z"/>
+    <path class="edge" d="M946 220h448M1006 190h328M1056 154h228M1106 114h128M970 340h400M930 380h480M880 420h580"/>
+    <path fill="url(#door)" d="M1120 340v-74l50-34 50 34v74z"/>
+    <path class="mass" d="M1163 340v-40l7-14 7 14v40z"/>
+    <path fill="url(#spill)" d="M1120 340h100l90 160H1030z"/>
+    <g class="runes"><path d="M1004 250h14v60h-14zM1040 250h14v60h-14zM1286 250h14v60h-14zM1322 250h14v60h-14z"/></g>
+  </svg>
+
+  <div class="floaters" aria-hidden="true">
+    <span class="fl boom" style="--x:58%;--y:20%;--r:-10deg;--d:0s" data-depth="-.10">POW!</span>
+    <span class="fl boom alt" style="--x:83%;--y:36%;--r:7deg;--d:-3s" data-depth="-.18">LEVEL UP!</span>
+    <i class="fl px" style="--x:74%;--y:17%;--r:12deg;--d:-5s" data-px="3c3c7ffeeff7c7ebeff7fffff81f700e" data-depth="-.06"></i>
+    <i class="fl px" style="--x:7%;--y:15%;--r:-12deg;--d:-2s" data-px="3c3c7ffeeff7c7ebeff7fffff81f700e" data-depth="-.14"></i>
+    <i class="fl px mag" style="--x:91%;--y:20%;--r:6deg;--d:-4s" data-px="1818183c7e3c1800" data-depth="-.2"></i>
+    <i class="fl px mag" style="--x:48%;--y:80%;--r:-6deg;--d:-1s" data-px="60f0ff0f0a000000" data-depth="-.05"></i>
+  </div>
+
+  <div class="hero-main">
+    <h1 aria-label="Player 1: Gattu Suchith Reddy">
+      <span class="prompt" aria-hidden="true">&gt; PLAYER 1:</span>
+      <span class="name type" data-type aria-hidden="true">GATTU SUCHITH REDDY</span>
+    </h1>
+    <p class="class-line"><span class="type" data-type>CLASS: Game Designer | AI Developer | Puzzle Architect</span></p>
+    <div class="loader" aria-hidden="true"><div class="loader-bar"><i></i></div><span id="load-t">LOADING</span></div>
+    <a class="btn start" href="#about">▶ START GAME</a>
+  </div>
+
+  <div class="inventory">
+    <span class="inv-label" id="inv-l">Inventory</span>
+    <ul aria-labelledby="inv-l">
+      <li><a href="https://github.com/Suchith-r-g" target="_blank" rel="noopener" aria-label="GitHub profile (opens in new tab)"><svg viewBox="0 0 16 16" aria-hidden="true"><use href="#i-gh"/></svg></a></li>
+      <li><a href="https://www.linkedin.com/in/suchith-reddy-gattu-70baa4397/" target="_blank" rel="noopener" aria-label="LinkedIn profile (opens in new tab)"><svg viewBox="0 0 16 16" aria-hidden="true"><use href="#i-li"/></svg></a></li>
+    </ul>
+  </div>
+</section>
+
+<!-- ============ 2 ABOUT ============ -->
+<section id="about" data-name="ABOUT">
+  <div class="wrap">
+    <h2><span class="h-main">CHARACTER SELECT</span> <span class="h-sub">About Suchith</span></h2>
+    <div class="char frame rv">
+      <div class="char-left">
+        <button class="avatar" id="avatar" type="button" aria-label="Power up the character">
+          <svg viewBox="0 0 200 224" aria-hidden="true">
+            <defs><clipPath id="hex"><path d="M100 10 188 60v104l-88 50-88-50V60z"/></clipPath>
+            <linearGradient id="av" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="var(--cyan)" stop-opacity=".28"/><stop offset="1" stop-color="var(--magenta)" stop-opacity=".22"/></linearGradient></defs>
+            <g clip-path="url(#hex)">
+              <path fill="var(--bg-deep)" d="M0 0h200v224H0z"/><path fill="url(#av)" d="M0 0h200v224H0z"/>
+              <!-- silhouette with headset -->
+              <path class="sil" d="M30 224c2-38 22-54 50-60v-14C66 140 60 124 60 104c0-30 16-48 40-48s40 18 40 48c0 20-6 36-20 46v14c28 6 48 22 50 60z"/>
+              <path class="sil-hair" d="M58 100c-4-34 14-56 44-56 28 0 44 20 40 54-6-14-14-22-24-26-14 10-40 8-52 10-4 4-6 10-8 18z"/>
+              <path class="headset" d="M56 106C50 28 150 28 144 106"/>
+              <path class="cup" d="M46 98h14v30H46zM140 98h14v30h-14z"/><path class="headset thin" d="M52 128c2 18 16 22 32 22"/>
+            </g>
+            <path class="hexline" d="M100 10 188 60v104l-88 50-88-50V60z"/><path class="hexline outer" d="M100 2 195 56v112l-95 54-95-54V56z"/>
+          </svg>
+        </button>
+        <p class="class-label">CLASS: Game Designer &amp; AI Developer</p>
+        <dl class="facts">
+          <div><dt>Region</dt><dd>Hyderabad, Telangana, India</dd></div>
+          <div><dt>Guild</dt><dd>NxtWave of Innovation in Advanced Technologies × Chaitanya Deemed to be University</dd></div>
+          <div><dt>Campaign</dt><dd>B.Tech CSE (AI &amp; ML), August 2025 – June 2029</dd></div>
+        </dl>
+      </div>
+      <div class="char-right">
+        <p class="bio">B.Tech CSE (AI &amp; ML) student at Chaitanya University, Hyderabad. SGPA: 9.91. Passionate about designing immersive 3D game experiences, architecting brain-teasing puzzles, and building intelligent AI systems. Created a browser-based 3D escape room played by adventurers worldwide.</p>
+        <ul class="stats" id="stats">
+          <li style="--v:90"><span class="s-n"><i aria-hidden="true">🎮</i> Game Design</span><b>90%</b><span class="bar" aria-hidden="true"><i></i></span></li>
+          <li style="--v:85"><span class="s-n"><i aria-hidden="true">🧩</i> Puzzle Architecture</span><b>85%</b><span class="bar" aria-hidden="true"><i></i></span></li>
+          <li style="--v:85"><span class="s-n"><i aria-hidden="true">🤖</i> AI / LLM Development</span><b>85%</b><span class="bar" aria-hidden="true"><i></i></span></li>
+          <li style="--v:80"><span class="s-n"><i aria-hidden="true">🌐</i> 3D Web Development</span><b>80%</b><span class="bar" aria-hidden="true"><i></i></span></li>
+          <li style="--v:85"><span class="s-n"><i aria-hidden="true">📐</i> Data Structures &amp; Algorithms</span><b>85%</b><span class="bar" aria-hidden="true"><i></i></span></li>
+          <li style="--v:90"><span class="s-n"><i aria-hidden="true">🤝</i> Team Leadership &amp; Mentoring</span><b>90%</b><span class="bar" aria-hidden="true"><i></i></span></li>
+        </ul>
+        <p class="course"><strong>Coursework</strong> Data Structures &amp; Algorithms, DBMS, Artificial Intelligence, Object-Oriented Programming</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 3 SKILLS ============ -->
+<section id="skills" data-name="SKILLS">
+  <div class="wrap">
+    <h2><span class="h-main">INVENTORY</span> <span class="h-sub">Skills and tools</span></h2>
+    <div class="cats">
+      <div class="cat c-game"><h3 id="k1"><span aria-hidden="true">⚔️</span> Game Dev Arsenal</h3>
+        <ul class="slots" aria-labelledby="k1">
+          <li data-px="186681e799997e18" data-tip="Scenes, lighting and controls for Comic Escape">Three.js</li>
+          <li data-px="18183c3c6666c3ff" data-tip="GPU rendering straight in the browser">WebGL</li>
+          <li data-px="ff81a58181a581ff" data-tip="Worlds built from code instead of model files">Procedural Generation</li>
+          <li data-px="08282aaaaa2a2808" data-tip="Singing-bowl harmonics synthesised at runtime">Procedural Audio</li>
+          <li data-px="3810fefefffeeec6" data-tip="Light, mirror and cipher puzzles in 3D space">3D Puzzle Design</li>
+        </ul></div>
+      <div class="cat c-lang"><h3 id="k2"><span aria-hidden="true">💻</span> Languages</h3>
+        <ul class="slots" aria-labelledby="k2">
+          <li data-px="7cd4c07e03633e00" data-tip="Main language for agents and RAG pipelines">Python</li>
+          <li data-px="0060928782906000" data-tip="Go-to for data structures and algorithms">C++</li>
+          <li data-px="664242c342426600" data-tip="Powers the browser games">JavaScript</li>
+          <li data-px="ffff91ff91ff91ff" data-tip="Querying and modelling relational data">SQL</li>
+        </ul></div>
+      <div class="cat c-ai"><h3 id="k3"><span aria-hidden="true">🧠</span> AI &amp; ML</h3>
+        <ul class="slots" aria-labelledby="k3">
+          <li data-px="f888889ff911111f" data-tip="Orchestrates the RAG chatbot pipeline">LangChain</li>
+          <li data-px="0c18307e0c183020" data-tip="Runs Llama-3 for the function-calling agent">Groq API</li>
+          <li data-px="18183cffff3c1818" data-tip="Gemini 2.5 Flash answers in the RAG chatbot">Gemini API</li>
+          <li data-px="c3c300181800c3c3" data-tip="Persistent vector store for embeddings">ChromaDB</li>
+          <li data-px="3c7edbffbdc37e3c" data-tip="all-mpnet-base-v2 sentence embeddings">HuggingFace</li>
+          <li data-px="38448282443a0703" data-tip="Index, retrieve, then answer from documents">RAG Pipelines</li>
+          <li data-px="7effdbff7e302000" data-tip="Agents and chatbots with real tool access">LLM Applications</li>
+        </ul></div>
+      <div class="cat c-tool"><h3 id="k4"><span aria-hidden="true">🛠️</span> Frameworks &amp; Tools</h3>
+        <ul class="slots" aria-labelledby="k4">
+          <li data-px="185aa59999a55a18" data-tip="Component-based front ends">React.js</li>
+          <li data-px="7e2424425abdff7e" data-tip="Lightweight Python web back ends">Flask</li>
+          <li data-px="20ff200004ff0400" data-tip="Quick interfaces for AI demos">Gradio</li>
+          <li data-px="606363667c606060" data-tip="Version control and shared code">Git / GitHub</li>
+          <li data-px="ffffdb7e425a5a7e" data-tip="Where Comic Escape is published">itch.io</li>
+        </ul></div>
+      <div class="cat c-cs"><h3 id="k5"><span aria-hidden="true">📚</span> CS Fundamentals</h3>
+        <ul class="slots" aria-labelledby="k5">
+          <li data-px="18187e42e7e7a5a5" data-tip="500+ problems solved so far">DSA</li>
+          <li data-px="ff81bda5a5bd81ff" data-tip="Object-oriented programming and design">OOP</li>
+          <li data-px="7eff81ff81ff817e" data-tip="Database management systems">DBMS</li>
+        </ul></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 4 PROJECTS ============ -->
+<section id="projects" data-name="PROJECTS">
+  <div class="wrap">
+    <h2><span class="h-main">QUEST LOG</span> <span class="h-sub">Projects</span></h2>
+
+    <article class="main-quest rv" aria-labelledby="ce">
+      <div class="mq-top">
+        <div class="scene">
+          <svg viewBox="0 -245 640 765" preserveAspectRatio="xMidYMax slice" role="img" aria-label="Comic illustration: one explorer floats across a chasm toward a glowing book while another shines a flashlight onto a mirror inside a temple">
+            <defs>
+              <pattern id="ht" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(30)"><circle cx="5" cy="5" r="2.1" fill="var(--cyan)" opacity=".28"/></pattern>
+              <linearGradient id="fade" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff"/><stop offset=".6" stop-color="#000"/></linearGradient><mask id="hm"><path fill="url(#fade)" d="M0-245h640v765H0z"/></mask>
+              <radialGradient id="bk"><stop offset="0" stop-color="var(--comic)" stop-opacity=".85"/><stop offset="1" stop-color="var(--comic)" stop-opacity="0"/></radialGradient>
+            </defs>
+            <path fill="#101a38" d="M0-245h640v765H0z"/><path fill="url(#ht)" mask="url(#hm)" d="M0-245h640v765H0z"/>
+            <!-- star window above the lintel -->
+            <g stroke="#04060d" stroke-width="5"><path fill="#1b2a55" d="M-10-250h110l-40 280h-70zM650-250H540l40 280h70z"/><circle cx="320" cy="-105" r="112" fill="#24376e"/><circle cx="320" cy="-105" r="90" fill="#070c1f"/><path fill="var(--comic)" d="M338-160a56 56 0 1 0 34 84 46 46 0 0 1-34-84z"/><path fill="none" d="M320-217v22M320-15V7M208-105h22M410-105h22"/></g>
+            <path fill="#fff6d0" d="M372-142l4 10 10 4-10 4-4 10-4-10-10-4 10-4zM268-160l3 7 7 3-7 3-3 7-3-7-7-3 7-3zM352-52l3 7 7 3-7 3-3 7-3-7-7-3 7-3z"/>
+            <g fill="#1b2a55" stroke="#04060d" stroke-width="5">
+              <path d="M150 520V190c0-70 50-120 170-140 120 20 170 70 170 140v330z" fill="#0b1229"/>
+              <path d="M36 520V130H20V96h100v34h-16v390zM536 520V130h-16V96h100v34h-16v390z"/>
+              <path d="M-10 96V30h660v66z"/>
+            </g>
+            <g stroke="#04060d" stroke-width="3" opacity=".6"><path d="M60 140v300M82 140v300M560 140v300M582 140v300"/></g>
+            <g class="glyphs"><path d="M200 52h22M211 52v22M250 50l12 22 12-22zM304 50h20v22h-20zM352 72l11-22 11 22M404 50v22M396 61h20M446 50c16 0 16 22 0 22"/></g>
+            <!-- chasm -->
+            <path fill="#04060d" d="M190 520 230 400h200l50 120z"/>
+            <path d="M-6 400h236l-40 126H-6zM646 400H430l50 126h166z" fill="#24376e" stroke="#04060d" stroke-width="5"/>
+            <path d="M-6 422h228M646 422H440" stroke="#3a55a0" stroke-width="4"/>
+            <!-- book -->
+            <circle cx="420" cy="170" r="90" fill="url(#bk)"/>
+            <g class="bob slow" stroke="#04060d" stroke-width="5" stroke-linejoin="round"><path fill="#fff6d0" d="M420 184c-14-14-34-16-48-10v-44c14-6 34-4 48 10 14-14 34-16 48-10v44c-14-6-34-4-48 10z"/><path d="M420 140v44" fill="none"/></g>
+            <!-- floating explorer -->
+            <g class="bob" stroke="#04060d" stroke-width="5" stroke-linejoin="round" stroke-linecap="round">
+              <g transform="rotate(-24 300 250)">
+                <path fill="#ff00aa" d="M262 238c-26 6-48 22-60 40 22-2 48-4 66-10z"/>
+                <path fill="#26345f" d="M276 282l-26 56 18 8 34-54 18 54 18-6-16-60z"/>
+                <path fill="#ff5a3c" d="M270 228h54v60h-54z"/>
+                <path fill="#ff5a3c" d="M318 232l54-26 8 14-54 36z"/><path fill="#d9976a" d="M372 206l14-6 6 12-12 8z"/>
+                <circle cx="299" cy="202" r="25" fill="#d9976a"/><path fill="#231428" d="M272 204c-4-30 18-38 32-36 18 2 24 18 20 28-16-8-28-8-38-4-4 2-4 8-14 12z"/>
+              </g>
+            </g>
+            <g class="lift" stroke="var(--cyan)" stroke-width="4" stroke-linecap="round"><path d="M262 470v-30M300 490v-44M340 466v-28M372 488v-34"/></g>
+            <!-- beam: torch, mirror, exit -->
+            <path class="beam" d="M156 322 556 240v60z"/><path class="beam thin" d="M556 246 470 98l60-2 26 190z"/>
+            <g stroke="#04060d" stroke-width="5"><path fill="#cfe9ff" d="M548 216l20-6 14 98-20 6z"/><path fill="#8a6a2c" d="M560 314h18v88h-18z"/></g>
+            <!-- grounded explorer -->
+            <g stroke="#04060d" stroke-width="5" stroke-linejoin="round"><path fill="#26345f" d="M74 352h42v48H98l-3-26-5 26H72z"/><path fill="#00a6c8" d="M68 296h52v62H68z"/><path fill="#00a6c8" d="M108 302l36 10v14l-36 4z"/><path fill="#d9c13a" d="M136 308h22l6-5v32l-6-5h-22z"/><circle cx="95" cy="270" r="25" fill="#c98658"/><path fill="#17101f" d="M68 272c-4-32 20-40 34-36 18 4 22 18 18 26-16-4-24-6-34-2-6 2-8 8-18 12z"/></g>
+          </svg>
+          <p class="cap">The Decoy Key Conspiracy</p>
+        </div>
+        <div class="mq-body">
+          <p class="q-type">Main quest</p>
+          <h3 id="ce">Comic Escape: <span>Shadows of the Forgotten</span></h3>
+          <p class="role">🎮 GAME DESIGNER &amp; PUZZLE ARCHITECT</p>
+          <p>Young explorers Maya and Leo enter the sealed Temple of Shadows, where not every key can be trusted. A 3D escape room told like a visual novel, playable in the browser in about 15 minutes. I led game design, puzzles and creative direction on a team of three.</p>
+          <ul class="mech">
+            <li><span aria-hidden="true">✈️</span><div><b>Antigravity Flight</b>Drop gravity, glide over chasms and reach the celestial grimoires.</div></li>
+            <li><span aria-hidden="true">🔦</span><div><b>Multi-Spectral Flashlight</b>White reveals the room, UV exposes ciphers, laser bounces off mirrors.</div></li>
+            <li><span aria-hidden="true">📖</span><div><b>Comic Dossier</b>Collected panels and clues, kept in an in-game journal.</div></li>
+          </ul>
+          <div class="cta">
+            <a class="btn play" href="https://malleeswari1548.itch.io/comic-escape" target="_blank" rel="noopener">▶ PLAY NOW</a>
+            <a class="btn ghost" href="https://github.com/Suchith-r-g/ComicEscape" target="_blank" rel="noopener">&lt; &gt; SOURCE CODE</a>
+          </div>
+        </div>
+      </div>
+      <ol class="levels">
+        <li><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M8 54V14h10v40M22 54V8h12v46M38 54V18h8v36M4 56h56M49 53l-6-34 7-1 7 34zM22 16h12M22 44h12M8 22h10"/></svg><div><b>LEVEL 1</b>The Forgotten Library</div></li>
+        <li><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M8 36 40 14l8 12-32 22zM40 14l6-4 8 12-6 4M28 40l-8 18M30 40l10 18M12 10v8M8 14h8M54 40v8M50 44h8"/></svg><div><b>LEVEL 2</b>The Observatory of Lost Stars</div></li>
+        <li><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M6 56h52M12 56V28h8v28M44 56V28h8v28M6 28h52L32 8zM26 56V42c0-8 12-8 12 0v14M32 18v2"/></svg><div><b>LEVEL 3</b>The Temple of Living Shadows</div></li>
+      </ol>
+      <ul class="pills" aria-label="Tech stack"><li>Three.js</li><li>Procedural Audio</li><li>HTML5</li><li>WebGL</li></ul>
+    </article>
+
+    <div class="sides">
+      <article class="side rv">
+        <p class="q-type">Side quest 1 <span class="done">Complete</span></p>
+        <h3>AI Function-Calling Agent</h3>
+        <p>A conversational agent that reads a plain-language question, picks the right external function, calls it and folds the result into its answer. Live weather comes through an OpenWeatherMap pipeline.</p>
+        <p class="hl">Real-time data retrieval via dynamic tool calls</p>
+        <ul class="pills" aria-label="Tech stack"><li>Python</li><li>Groq API</li><li>Llama-3</li><li>REST APIs</li></ul>
+      </article>
+      <article class="side rv" style="--i:1">
+        <p class="q-type">Side quest 2 <span class="done">Complete</span></p>
+        <h3>Context-Aware RAG Chatbot</h3>
+        <p>An end-to-end pipeline that processes, indexes and queries documents. Embeddings persist in ChromaDB, and Gemini 2.5 Flash answers under strict system prompts that keep it to the source text.</p>
+        <p class="hl">Zero-hallucination conversational AI</p>
+        <ul class="pills" aria-label="Tech stack"><li>LangChain</li><li>ChromaDB</li><li>HuggingFace</li><li>Gemini API</li></ul>
+      </article>
+      <div class="locked rv" tabindex="0" data-tip="Complete more quests to unlock!"><span class="pad" aria-hidden="true">🔒</span><h3>Coming Soon</h3><p class="sr">Locked quest. Complete more quests to unlock!</p></div>
+      <div class="locked rv" style="--i:1" tabindex="0" data-tip="Complete more quests to unlock!"><span class="pad" aria-hidden="true">🔒</span><h3>Coming Soon</h3><p class="sr">Locked quest. Complete more quests to unlock!</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 5 ACHIEVEMENTS ============ -->
+<section id="achievements" data-name="ACHIEVEMENTS">
+  <div class="wrap">
+    <h2><span class="h-main">TROPHY ROOM</span> <span class="h-sub">Achievements</span></h2>
+    <ul class="trophies">
+      <li class="trophy" style="--i:0"><p class="un">ACHIEVEMENT UNLOCKED</p><span class="badge" aria-hidden="true">🏆</span><div><h3>Algorithm Slayer</h3><p><b>500+</b> problems solved on the NxtWave Learning Portal</p></div></li>
+      <li class="trophy" style="--i:1"><p class="un">ACHIEVEMENT UNLOCKED</p><span class="badge" aria-hidden="true">🎓</span><div><h3>Scholar’s Mark</h3><p><b>9.91</b> SGPA in the first semester of B.Tech CSE (AI &amp; ML)</p></div></li>
+      <li class="trophy" style="--i:2"><p class="un">ACHIEVEMENT UNLOCKED</p><span class="badge" aria-hidden="true">👨‍🏫</span><div><h3>Mentor</h3><p><b>20+</b> students guided in DSA, with peer code reviews and C++ and Python debugging</p></div></li>
+      <li class="trophy" style="--i:3"><p class="un">ACHIEVEMENT UNLOCKED</p><span class="badge" aria-hidden="true">🎮</span><div><h3>Game Shipped</h3><p><b>1</b> game live: Comic Escape, published on itch.io</p></div></li>
+    </ul>
+  </div>
+</section>
+
+<!-- ============ 6 CONTACT ============ -->
+<section id="contact" data-name="CONTACT">
+  <div class="wrap">
+    <h2><span class="h-main">SAVE POINT</span> <span class="h-sub">Contact</span></h2>
+    <div class="term rv">
+      <div class="term-bar"><span>comms_terminal</span><span class="ok">● online</span></div>
+      <div class="term-body">
+        <p>Progress saved. Choose a command to reach Suchith.</p>
+        <ul id="cmds">
+          <li><a href="mailto:gattusuchithreddy999@gmail.com"><span class="cmd">open email</span><i></i><span class="val">gattusuchithreddy999@gmail.com</span></a></li>
+          <li><a href="https://github.com/Suchith-r-g" target="_blank" rel="noopener"><span class="cmd">open github</span><i></i><span class="val">github.com/Suchith-r-g</span></a></li>
+          <li><a href="https://www.linkedin.com/in/suchith-reddy-gattu-70baa4397/" target="_blank" rel="noopener"><span class="cmd">open linkedin</span><i></i><span class="val">linkedin.com/in/suchith-reddy-gattu</span></a></li>
+          <li><a href="https://nxtops.nxtwave.in/api/resumes/1794480036007_Gattu_Suchith_Reddy_Resume_dc5f7833-f031-0dd2-de98-5636d2e25da1.pdf" target="_blank" rel="noopener"><span class="cmd">download resume.pdf</span><i></i><span class="val">[DOWNLOAD]</span></a></li>
+          <li><a href="tel:+917989831758"><span class="cmd">call phone</span><i></i><span class="val">+91 7989831758</span></a></li>
+        </ul>
+        <p class="line"><span id="term-out">&gt; </span><span class="cursor" aria-hidden="true"></span></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SECRET ============ -->
+<section id="secret" data-name="SECRET" hidden tabindex="-1">
+  <div class="wrap secret">
+    <h2><span class="h-main">SECRET LEVEL</span></h2>
+    <p class="joke">Do puzzle architects ever lose their keys?</p>
+    <p class="joke ans">Constantly. They just call the lost ones decoys.</p>
+    <p>Fun fact: Comic Escape ships without a single audio file. Its sound is computed live from Tibetan singing bowl harmonics. Here is a tiny bowl made the same way, just for this page.</p>
+    <button class="btn" id="bowl" type="button">STRIKE THE BOWL</button>
+  </div>
+</section>
+</main>
+
+<footer>
+  <ul class="social">
+    <li><a href="https://github.com/Suchith-r-g" target="_blank" rel="noopener" aria-label="GitHub (opens in new tab)"><svg viewBox="0 0 16 16" aria-hidden="true"><use href="#i-gh"/></svg></a></li>
+    <li><a href="https://www.linkedin.com/in/suchith-reddy-gattu-70baa4397/" target="_blank" rel="noopener" aria-label="LinkedIn (opens in new tab)"><svg viewBox="0 0 16 16" aria-hidden="true"><use href="#i-li"/></svg></a></li>
+    <li><a href="mailto:gattusuchithreddy999@gmail.com" aria-label="Email"><svg viewBox="0 0 16 16" aria-hidden="true"><use href="#i-ml"/></svg></a></li>
+  </ul>
+  <p class="copy" tabindex="0"><span>© 2025 Gattu Suchith Reddy | Crafted with ☕ and 🎮</span><span class="over">GAME OVER — Thanks for playing!</span></p>
+</footer>
+
+<div id="toast" role="status" aria-live="polite"></div>
+<div id="tip" aria-hidden="true"></div>
+<div id="konami" aria-hidden="true"><b>SECRET LEVEL UNLOCKED</b></div>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-gh" viewBox="0 0 16 16"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.6 7.6 0 0 1 4 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></symbol>
+  <symbol id="i-li" viewBox="0 0 16 16"><path fill="currentColor" d="M1 5.5h3V15H1zM2.5 1a1.7 1.7 0 1 1 0 3.4 1.7 1.7 0 0 1 0-3.4zM6 5.5h2.9v1.3c.4-.8 1.4-1.5 2.9-1.5 3 0 3.6 2 3.6 4.500V15h-3v-4.600c0-1.100 0-2.500-1.500-2.500S9 9.100 9 10.300V15H6z"/></symbol>
+  <symbol id="i-ml" viewBox="0 0 16 16"><path fill="currentColor" d="M1 3h14v1.200L8 9 1 4.200zM1 6l7 4.800L15 6v7H1z"/></symbol>
+</svg>
+<script src="script.js"></script>
+</body>
+</html>
